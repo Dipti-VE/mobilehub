@@ -1,6 +1,14 @@
 // Thin wrapper around fetch for the Flask API.
 const TOKEN_KEY = 'mh_admin_token'
 
+export const API_BASE = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '' : 'https://mobilehub-3ffn.onrender.com')
+
+export const formatImageUrl = (url) => {
+  if (!url) return ''
+  if (url.startsWith('http://') || url.startsWith('https://')) return url
+  return `${API_BASE}${url}`
+}
+
 export const getToken = () => localStorage.getItem(TOKEN_KEY)
 export const setToken = (t) => (t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY))
 
@@ -12,7 +20,8 @@ async function request(path, { method = 'GET', body, auth = false, raw = false }
     headers['Content-Type'] = 'application/json'
     payload = JSON.stringify(body)
   }
-  const res = await fetch(path, { method, headers, body: payload })
+  const url = path.startsWith('http') ? path : `${API_BASE}${path}`
+  const res = await fetch(url, { method, headers, body: payload })
   if (res.status === 401 && auth) {
     setToken(null)
     if (!location.pathname.startsWith('/admin/login')) location.href = '/admin/login'

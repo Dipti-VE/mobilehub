@@ -25,7 +25,14 @@ export default function Mobiles() {
   const [sort, setSort] = useState('featured')
   const [search, setSearch] = useState('')
 
-  useEffect(() => { api.products().then(setProducts) }, [])
+  useEffect(() => {
+    api.products()
+      .then(setProducts)
+      .catch((err) => {
+        console.error('Failed to load products:', err)
+        setProducts([])
+      })
+  }, [])
 
   const inCategory = useMemo(
     () => (products || []).filter((p) => !category || p.category === category),
