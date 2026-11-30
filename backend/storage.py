@@ -81,44 +81,82 @@ class PostgresStore:
     """
 
     def __init__(self, url: str, seed_factory):
+        import time
+        import psycopg
         from psycopg.types.json import Jsonb
-        from psycopg_pool import ConnectionPool
 
+        self.url = url
+        self._psycopg = psycopg
         self._Jsonb = Jsonb
-        # prepare_threshold=None keeps it compatible with poolers such as Neon's pgbouncer.
-        # autocommit=True ensures queries don't leave idle transactions open in pgbouncer.
-        # check= re-validates idle connections (Neon closes them when it scales to zero).
-        self.pool = ConnectionPool(
-            url, min_size=1, max_size=10, timeout=60.0, open=True,
-            kwargs={"prepare_threshold": None, "autocommit": True},
-            check=ConnectionPool.check_connection,
-        )
-        with self.pool.connection() as conn:
+        self._cache = None
+        self._cache_time = 0
+        self._lock = threading.RLock()
+
+        with self._connect() as conn:
             conn.execute(self.SCHEMA)
             if conn.execute("SELECT 1 FROM site_data WHERE id = 1").fetchone() is None:
                 conn.execute(
                     "INSERT INTO site_data (id, doc) VALUES (1, %s) ON CONFLICT (id) DO NOTHING",
-                    (Jsonb(seed_factory()),),
+                    (self._Jsonb(seed_factory()),),
                 )
+            row = conn.execute("SELECT doc FROM site_data WHERE id = 1").fetchone()
+            if row:
+                self._cache = row[0]
+                self._cache_time = time.time()
+
+    def _connect(self):
+        import time
+        last_err = None
+        for attempt in range(4):
+            try:
+                return self._psycopg.connect(
+                    self.url,
+                    autocommit=True,
+                    prepare_threshold=None,
+                    connect_timeout=20,
+                )
+            except Exception as e:
+                last_err = e
+                time.sleep(1 + attempt)
+        raise last_err
 
     def read(self) -> dict:
-        with self.pool.connection() as conn:
-            return conn.execute("SELECT doc FROM site_data WHERE id = 1").fetchone()[0]
+        import time
+        with self._lock:
+            # Return memory cache if fresh (< 30 seconds)
+            if self._cache is not None and (time.time() - self._cache_time) < 30:
+                return self._cache
+            try:
+                with self._connect() as conn:
+                    row = conn.execute("SELECT doc FROM site_data WHERE id = 1").fetchone()
+                    if row:
+                        self._cache = row[0]
+                        self._cache_time = time.time()
+                        return self._cache
+            except Exception:
+                # If database is waking up or slow, return cached data smoothly
+                if self._cache is not None:
+                    return self._cache
+                raise
+            return self._cache
 
     @contextmanager
     def write(self):
-        # Row lock makes concurrent writers (threads or several workers) queue up safely.
-        with self.pool.connection() as conn:
-            with conn.transaction():
-                db = conn.execute("SELECT doc FROM site_data WHERE id = 1 FOR UPDATE").fetchone()[0]
-                yield db  # an exception here rolls the transaction back
-                conn.execute(
-                    "UPDATE site_data SET doc = %s, updated_at = now() WHERE id = 1",
-                    (self._Jsonb(db),),
-                )
+        import time
+        with self._lock:
+            with self._connect() as conn:
+                with conn.transaction():
+                    db = conn.execute("SELECT doc FROM site_data WHERE id = 1 FOR UPDATE").fetchone()[0]
+                    yield db
+                    conn.execute(
+                        "UPDATE site_data SET doc = %s, updated_at = now() WHERE id = 1",
+                        (self._Jsonb(db),),
+                    )
+                    self._cache = db
+                    self._cache_time = time.time()
 
     def put_file(self, name: str, data: bytes, content_type: str) -> None:
-        with self.pool.connection() as conn:
+        with self._connect() as conn:
             conn.execute(
                 """INSERT INTO uploads (name, content_type, data) VALUES (%s, %s, %s)
                    ON CONFLICT (name) DO UPDATE SET content_type = EXCLUDED.content_type, data = EXCLUDED.data""",
@@ -126,14 +164,14 @@ class PostgresStore:
             )
 
     def get_file(self, name: str):
-        with self.pool.connection() as conn:
+        with self._connect() as conn:
             row = conn.execute("SELECT data, content_type FROM uploads WHERE name = %s", (name,)).fetchone()
         return (bytes(row[0]), row[1]) if row else None
 
     def iter_files(self):
-        with self.pool.connection() as conn:
+        with self._connect() as conn:
             names = [r[0] for r in conn.execute("SELECT name FROM uploads ORDER BY name").fetchall()]
-        for name in names:  # one at a time, so a big backup never loads every image at once
+        for name in names:
             found = self.get_file(name)
             if found:
                 yield name, found[0], found[1]
