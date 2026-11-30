@@ -65,11 +65,14 @@ log = logging.getLogger("mobilehub")
 app = Flask(__name__, static_folder=None)
 app.config["MAX_CONTENT_LENGTH"] = 200 * 1024 * 1024  # 200 MB (backup zips)
 
-# CORS is only needed if the frontend is hosted on a different domain from this API.
+# CORS is enabled for ALLOWED_ORIGINS, or all origins by default.
 _origins = [o.strip().rstrip("/") for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()]
 if _origins:
     CORS(app, resources={r"/*": {"origins": _origins}})
     log.info("CORS enabled for: %s", ", ".join(_origins))
+else:
+    CORS(app, resources={r"/*": {"origins": "*"}})
+    log.info("CORS enabled for all origins")
 
 
 # --------------------------------------------------------------------------- #
