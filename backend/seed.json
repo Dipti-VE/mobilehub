@@ -1,0 +1,446 @@
+{
+  "settings": {
+    "site_name": "mobilehub",
+    "currency_symbol": "£",
+    "announcement": "Free UK delivery on orders over £100 · Prices include VAT",
+    "hero_eyebrow": "Mobile phones, made simple",
+    "hero_title": "Find a phone that fits your life.",
+    "hero_subtitle": "Explore the latest smartphones from Apple, Samsung and Google, with clear UK pricing and delivery.",
+    "hero_button": "Shop mobile phones",
+    "hero_button_visible": true,
+    "hero_note": "SIM-free phones · GBP pricing · UK delivery",
+    "hero_emoji": "📱",
+    "hero_image": "",
+    "free_delivery_threshold": 100,
+    "delivery_fee": 4.99,
+    "footer_text": "© 2026 MobileHub UK. All rights reserved.",
+    "contact_email": "hello@mobilehub.example",
+    "contact_phone": "+44 20 0000 0000"
+  },
+  "categories": [
+    {
+      "slug": "mobiles",
+      "name": "Mobile phones",
+      "emoji": "📱",
+      "description": "Latest smartphones and SIM-free deals.",
+      "link": "/mobiles?category=mobiles"
+    },
+    {
+      "slug": "sim-free",
+      "name": "SIM-free",
+      "emoji": "✨",
+      "description": "Own your phone outright.",
+      "link": "/mobiles"
+    },
+    {
+      "slug": "accessories",
+      "name": "Accessories",
+      "emoji": "🎧",
+      "description": "Cases, chargers and audio.",
+      "link": "/mobiles?category=accessories"
+    }
+  ],
+  "products": [
+    {
+      "id": "p001",
+      "slug": "iphone-16-128gb",
+      "name": "iPhone 16 128GB",
+      "brand": "Apple",
+      "category": "mobiles",
+      "price": 699,
+      "old_price": null,
+      "short_description": "SIM-free · Brand new",
+      "description": "A powerful smartphone with a bright display, advanced camera features and all-day battery life.",
+      "emoji": "📱",
+      "images": [],
+      "colours": [
+        "Black",
+        "Blue",
+        "Pink"
+      ],
+      "storage_options": [
+        {
+          "label": "128GB",
+          "price_diff": 0
+        },
+        {
+          "label": "256GB",
+          "price_diff": 100
+        }
+      ],
+      "specs": [
+        {
+          "label": "Network",
+          "value": "5G ready"
+        },
+        {
+          "label": "Storage",
+          "value": "128GB"
+        },
+        {
+          "label": "Display",
+          "value": "6.1-inch Super Retina XDR"
+        },
+        {
+          "label": "Condition",
+          "value": "Brand new"
+        },
+        {
+          "label": "Warranty",
+          "value": "Manufacturer warranty"
+        }
+      ],
+      "features": [
+        "Free UK delivery on orders over £100",
+        "14-day returns policy",
+        "Manufacturer warranty included"
+      ],
+      "condition": "Brand new",
+      "stock": 25,
+      "featured": true,
+      "active": true,
+      "created_at": "2026-11-30T00:00:00+00:00",
+      "updated_at": "2026-11-30T00:00:00+00:00"
+    },
+    {
+      "id": "p002",
+      "slug": "galaxy-s25-256gb",
+      "name": "Galaxy S25 256GB",
+      "brand": "Samsung",
+      "category": "mobiles",
+      "price": 799,
+      "old_price": null,
+      "short_description": "SIM-free · Brand new",
+      "description": "Samsung's flagship with Galaxy AI, a pro-grade camera and a stunning Dynamic AMOLED display.",
+      "emoji": "📲",
+      "images": [],
+      "colours": [
+        "Navy",
+        "Icyblue",
+        "Mint"
+      ],
+      "storage_options": [
+        {
+          "label": "256GB",
+          "price_diff": 0
+        },
+        {
+          "label": "512GB",
+          "price_diff": 120
+        }
+      ],
+      "specs": [
+        {
+          "label": "Network",
+          "value": "5G ready"
+        },
+        {
+          "label": "Storage",
+          "value": "256GB"
+        },
+        {
+          "label": "Display",
+          "value": "6.2-inch Dynamic AMOLED 2X"
+        },
+        {
+          "label": "Condition",
+          "value": "Brand new"
+        },
+        {
+          "label": "Warranty",
+          "value": "Manufacturer warranty"
+        }
+      ],
+      "features": [
+        "Free UK delivery on orders over £100",
+        "14-day returns policy",
+        "Manufacturer warranty included"
+      ],
+      "condition": "Brand new",
+      "stock": 25,
+      "featured": true,
+      "active": true,
+      "created_at": "2026-11-30T00:00:00+00:00",
+      "updated_at": "2026-11-30T00:00:00+00:00"
+    },
+    {
+      "id": "p003",
+      "slug": "pixel-9-128gb",
+      "name": "Pixel 9 128GB",
+      "brand": "Google",
+      "category": "mobiles",
+      "price": 599,
+      "old_price": null,
+      "short_description": "SIM-free · Brand new",
+      "description": "The helpful phone from Google, with the best of Google AI and an amazing camera.",
+      "emoji": "📱",
+      "images": [],
+      "colours": [
+        "Obsidian",
+        "Porcelain",
+        "Peony"
+      ],
+      "storage_options": [
+        {
+          "label": "128GB",
+          "price_diff": 0
+        },
+        {
+          "label": "256GB",
+          "price_diff": 100
+        }
+      ],
+      "specs": [
+        {
+          "label": "Network",
+          "value": "5G ready"
+        },
+        {
+          "label": "Storage",
+          "value": "128GB"
+        },
+        {
+          "label": "Display",
+          "value": "6.3-inch Actua display"
+        },
+        {
+          "label": "Condition",
+          "value": "Brand new"
+        },
+        {
+          "label": "Warranty",
+          "value": "Manufacturer warranty"
+        }
+      ],
+      "features": [
+        "Free UK delivery on orders over £100",
+        "14-day returns policy",
+        "Manufacturer warranty included"
+      ],
+      "condition": "Brand new",
+      "stock": 25,
+      "featured": true,
+      "active": true,
+      "created_at": "2026-11-30T00:00:00+00:00",
+      "updated_at": "2026-11-30T00:00:00+00:00"
+    },
+    {
+      "id": "p004",
+      "slug": "iphone-15-128gb",
+      "name": "iPhone 15 128GB",
+      "brand": "Apple",
+      "category": "mobiles",
+      "price": 599,
+      "old_price": null,
+      "short_description": "SIM-free · Brand new",
+      "description": "Dynamic Island, a 48MP main camera and USB-C, in a durable colour-infused glass design.",
+      "emoji": "📱",
+      "images": [],
+      "colours": [
+        "Black",
+        "Blue",
+        "Green"
+      ],
+      "storage_options": [
+        {
+          "label": "128GB",
+          "price_diff": 0
+        },
+        {
+          "label": "256GB",
+          "price_diff": 100
+        }
+      ],
+      "specs": [
+        {
+          "label": "Network",
+          "value": "5G ready"
+        },
+        {
+          "label": "Storage",
+          "value": "128GB"
+        },
+        {
+          "label": "Display",
+          "value": "6.1-inch Super Retina XDR"
+        },
+        {
+          "label": "Condition",
+          "value": "Brand new"
+        },
+        {
+          "label": "Warranty",
+          "value": "Manufacturer warranty"
+        }
+      ],
+      "features": [
+        "Free UK delivery on orders over £100",
+        "14-day returns policy",
+        "Manufacturer warranty included"
+      ],
+      "condition": "Brand new",
+      "stock": 25,
+      "featured": false,
+      "active": true,
+      "created_at": "2026-11-30T00:00:00+00:00",
+      "updated_at": "2026-11-30T00:00:00+00:00"
+    },
+    {
+      "id": "p005",
+      "slug": "galaxy-a56-256gb",
+      "name": "Galaxy A56 256GB",
+      "brand": "Samsung",
+      "category": "mobiles",
+      "price": 399,
+      "old_price": null,
+      "short_description": "SIM-free · Brand new",
+      "description": "Great value with a big, smooth display, long-lasting battery and Awesome Intelligence features.",
+      "emoji": "📲",
+      "images": [],
+      "colours": [
+        "Awesome Graphite",
+        "Awesome Lightgray"
+      ],
+      "storage_options": [
+        {
+          "label": "256GB",
+          "price_diff": 0
+        }
+      ],
+      "specs": [
+        {
+          "label": "Network",
+          "value": "5G ready"
+        },
+        {
+          "label": "Storage",
+          "value": "256GB"
+        },
+        {
+          "label": "Display",
+          "value": "6.7-inch Super AMOLED"
+        },
+        {
+          "label": "Condition",
+          "value": "Brand new"
+        },
+        {
+          "label": "Warranty",
+          "value": "Manufacturer warranty"
+        }
+      ],
+      "features": [
+        "Free UK delivery on orders over £100",
+        "14-day returns policy",
+        "Manufacturer warranty included"
+      ],
+      "condition": "Brand new",
+      "stock": 25,
+      "featured": false,
+      "active": true,
+      "created_at": "2026-11-30T00:00:00+00:00",
+      "updated_at": "2026-11-30T00:00:00+00:00"
+    },
+    {
+      "id": "p006",
+      "slug": "edge-50-neo-256gb",
+      "name": "Edge 50 Neo 256GB",
+      "brand": "Motorola",
+      "category": "mobiles",
+      "price": 299,
+      "old_price": null,
+      "short_description": "SIM-free · Brand new",
+      "description": "Compact and stylish with a 50MP camera, fast charging and a vibrant pOLED display.",
+      "emoji": "📱",
+      "images": [],
+      "colours": [
+        "Grisaille",
+        "Nautical Blue"
+      ],
+      "storage_options": [
+        {
+          "label": "256GB",
+          "price_diff": 0
+        }
+      ],
+      "specs": [
+        {
+          "label": "Network",
+          "value": "5G ready"
+        },
+        {
+          "label": "Storage",
+          "value": "256GB"
+        },
+        {
+          "label": "Display",
+          "value": "6.4-inch pOLED"
+        },
+        {
+          "label": "Condition",
+          "value": "Brand new"
+        },
+        {
+          "label": "Warranty",
+          "value": "Manufacturer warranty"
+        }
+      ],
+      "features": [
+        "Free UK delivery on orders over £100",
+        "14-day returns policy",
+        "Manufacturer warranty included"
+      ],
+      "condition": "Brand new",
+      "stock": 25,
+      "featured": false,
+      "active": true,
+      "created_at": "2026-11-30T00:00:00+00:00",
+      "updated_at": "2026-11-30T00:00:00+00:00"
+    },
+    {
+      "id": "p007",
+      "slug": "wireless-earbuds",
+      "name": "Wireless earbuds",
+      "brand": "MobileHub",
+      "category": "accessories",
+      "price": 49,
+      "old_price": null,
+      "short_description": "Accessory · In stock",
+      "description": "Comfortable true wireless earbuds with noise reduction and up to 24 hours of battery with the case.",
+      "emoji": "🎧",
+      "images": [],
+      "colours": [
+        "White",
+        "Black"
+      ],
+      "storage_options": [
+        {
+          "label": "Standard",
+          "price_diff": 0
+        }
+      ],
+      "specs": [
+        {
+          "label": "Battery",
+          "value": "Up to 24 hours with case"
+        },
+        {
+          "label": "Connectivity",
+          "value": "Bluetooth 5.3"
+        }
+      ],
+      "features": [
+        "Free UK delivery on orders over £100",
+        "14-day returns policy",
+        "Manufacturer warranty included"
+      ],
+      "condition": "Brand new",
+      "stock": 25,
+      "featured": false,
+      "active": true,
+      "created_at": "2026-11-30T00:00:00+00:00",
+      "updated_at": "2026-11-30T00:00:00+00:00"
+    }
+  ],
+  "orders": []
+}

@@ -1,0 +1,20 @@
+# Render Blueprint: New + → Blueprint → pick this repository.
+# Runs on Render's free plan. Data is stored in a free Neon Postgres database
+# (DATABASE_URL), because files on a free Render instance are wiped on every restart.
+services:
+  - type: web
+    name: mobilehub
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL        # paste your Neon connection string when asked
+        sync: false
+      - key: ADMIN_PASSWORD      # admin password used the very first time the site starts
+        sync: false
+      - key: SECRET_KEY          # signs admin logins; Render generates a random value
+        generateValue: true
+      - key: ALLOWED_ORIGINS     # leave empty unless the frontend is hosted on another domain
+        sync: false

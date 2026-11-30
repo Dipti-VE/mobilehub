@@ -1,0 +1,13 @@
+# dependencies and builds
+node_modules/
+frontend/dist/
+__pycache__/
+.venv/
+
+# local site data - never commit (contains orders, customer details, password hash)
+backend/data/
+backend/uploads/
+*.zip
+
+# secrets
+.env
