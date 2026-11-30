@@ -86,10 +86,11 @@ class PostgresStore:
 
         self._Jsonb = Jsonb
         # prepare_threshold=None keeps it compatible with poolers such as Neon's pgbouncer.
+        # autocommit=True ensures queries don't leave idle transactions open in pgbouncer.
         # check= re-validates idle connections (Neon closes them when it scales to zero).
         self.pool = ConnectionPool(
-            url, min_size=1, max_size=5, open=True,
-            kwargs={"prepare_threshold": None, "autocommit": False},
+            url, min_size=1, max_size=10, timeout=60.0, open=True,
+            kwargs={"prepare_threshold": None, "autocommit": True},
             check=ConnectionPool.check_connection,
         )
         with self.pool.connection() as conn:
