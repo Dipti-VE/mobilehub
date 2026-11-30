@@ -35,6 +35,22 @@ from werkzeug.utils import secure_filename
 from storage import create_store
 
 BASE_DIR = Path(__file__).resolve().parent
+
+
+def _load_dotenv(path: Path) -> None:
+    """Read KEY=value lines from backend/.env (local use only, never committed).
+    Real environment variables (e.g. set in Render) always win."""
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+_load_dotenv(BASE_DIR / ".env")
+
 SEED_FILE = BASE_DIR / "seed.json"
 FRONTEND_DIST = BASE_DIR.parent / "frontend" / "dist"
 
