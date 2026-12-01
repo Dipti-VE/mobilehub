@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Loading from '../components/Loading'
 import ProductImage from '../components/ProductImage'
-import { api } from '../lib/api'
+import { api, formatImageUrl } from '../lib/api'
 import { useCart } from '../lib/CartContext'
 import { money, priceFor } from '../lib/format'
 import { useSite } from '../lib/SiteContext'
@@ -66,7 +66,7 @@ export default function ProductDetails() {
               {product.images.map((src, i) => (
                 <button key={src} onClick={() => setImgIndex(i)}
                   className={`h-20 w-20 overflow-hidden rounded-xl border-2 bg-slate-100 ${i === imgIndex ? 'border-violet-700' : 'border-transparent'}`}>
-                  <img src={src} alt="" className="h-full w-full object-contain p-1" />
+                  <img src={formatImageUrl(src)} alt="" className="h-full w-full object-contain p-1" />
                 </button>
               ))}
             </div>

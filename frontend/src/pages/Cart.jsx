@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { api } from '../lib/api'
+import { api, formatImageUrl } from '../lib/api'
 import { useCart } from '../lib/CartContext'
 import { money, priceFor } from '../lib/format'
 import { useSite } from '../lib/SiteContext'
@@ -78,7 +78,7 @@ export default function Cart() {
               return (
                 <article key={key} className="flex flex-col gap-5 rounded-2xl border p-5 sm:flex-row sm:items-center">
                   <Link to={`/product/${i.slug}`} className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100 text-5xl">
-                    {i.image ? <img src={i.image} alt="" className="h-full w-full object-contain p-2" /> : i.emoji}
+                    {i.image ? <img src={formatImageUrl(i.image)} alt="" className="h-full w-full object-contain p-2" /> : i.emoji}
                   </Link>
                   <div className="flex-1">
                     <p className="text-xs font-bold uppercase text-violet-700">{i.brand}</p>

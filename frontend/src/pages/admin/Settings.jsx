@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Loading from '../../components/Loading'
-import { api, setToken } from '../../lib/api'
+import { api, formatImageUrl, setToken } from '../../lib/api'
 import { withDefaults } from '../../lib/defaults'
 import { useSite } from '../../lib/SiteContext'
 import { PageHeader, Toast } from './AdminLayout'
@@ -155,7 +155,7 @@ export default function Settings() {
                 <div className="sm:col-span-2">
                   <label className="label">Hero image (replaces the emoji)</label>
                   <div className="flex items-center gap-4">
-                    {settings.hero_image && <img src={settings.hero_image} alt="" className="h-20 rounded-lg border bg-slate-50 object-contain p-1" />}
+                    {settings.hero_image && <img src={formatImageUrl(settings.hero_image)} alt="" className="h-20 rounded-lg border bg-slate-50 object-contain p-1" />}
                     <label className="btn-outline cursor-pointer">
                       Upload image
                       <input type="file" accept="image/*" className="hidden" onChange={(e) => uploadHero(e.target.files[0])} />

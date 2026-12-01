@@ -1,21 +1,34 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import Loading from '../components/Loading'
 import ProductCard from '../components/ProductCard'
-import { api } from '../lib/api'
+import { api, formatImageUrl } from '../lib/api'
 import { useSite } from '../lib/SiteContext'
 
 export default function Home() {
-  const { settings: s, categories } = useSite()
+  const { settings: s, categories, error, reload } = useSite()
   const [products, setProducts] = useState([])
 
   useEffect(() => {
-    api.products().then((all) => {
-      const featured = all.filter((p) => p.featured)
-      setProducts((featured.length ? featured : all).slice(0, 6))
-    })
+    api.products()
+      .then((all) => {
+        const featured = all.filter((p) => p.featured)
+        setProducts((featured.length ? featured : all).slice(0, 6))
+      })
+      .catch(() => {})
   }, [])
 
-  if (!s) return null
+  if (!s) {
+    if (error) {
+      return (
+        <div className="mx-auto max-w-xl px-5 py-24 text-center">
+          <p className="text-slate-600">Could not connect to the store server. It may still be waking up.</p>
+          <button onClick={reload} className="btn mt-5">Try again</button>
+        </div>
+      )
+    }
+    return <Loading text="Loading store… (if the server was sleeping, this can take up to a minute)" />
+  }
   return (
     <>
       <section className="bg-violet-50">
@@ -37,7 +50,7 @@ export default function Home() {
             <p className="mt-6 text-sm text-slate-500">{s.hero_note}</p>
           </div>
           <div className="flex min-h-80 items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-violet-200 to-fuchsia-50 text-9xl">
-            {s.hero_image ? <img src={s.hero_image} alt="" className="max-h-96 object-contain" /> : s.hero_emoji}
+            {s.hero_image ? <img src={formatImageUrl(s.hero_image)} alt="" className="max-h-96 object-contain" /> : s.hero_emoji}
           </div>
         </div>
       </section>

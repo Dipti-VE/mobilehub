@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Loading from '../../components/Loading'
-import { api } from '../../lib/api'
+import { api, formatImageUrl } from '../../lib/api'
 import { useSite } from '../../lib/SiteContext'
 import { PageHeader, Toast } from './AdminLayout'
 
@@ -138,7 +138,7 @@ export default function ProductForm() {
             <div className="flex flex-wrap gap-3">
               {p.images.map((src, i) => (
                 <div key={src} className="group relative h-28 w-28 overflow-hidden rounded-xl border bg-slate-50">
-                  <img src={src} alt="" className="h-full w-full object-contain p-1" />
+                  <img src={formatImageUrl(src)} alt="" className="h-full w-full object-contain p-1" />
                   {i === 0 && <span className="absolute left-1 top-1 rounded bg-violet-700 px-1.5 text-[10px] font-bold text-white">MAIN</span>}
                   <div className="absolute inset-x-0 bottom-0 flex justify-between bg-black/60 px-2 py-1 text-xs text-white opacity-0 transition group-hover:opacity-100">
                     <button type="button" onClick={() => setP({ ...p, images: [src, ...p.images.filter((x) => x !== src)] })}>★ Main</button>
