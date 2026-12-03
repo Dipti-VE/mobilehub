@@ -1,6 +1,8 @@
 // Defaults for settings added after a site was first created.
 // Anything saved in the admin panel overrides these.
 export const DEFAULT_SETTINGS = {
+  theme_color: 'default',
+  button_color: 'default',
   hero_button_visible: true,
 
   hero_payment_button_visible: true,

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Loading from '../../components/Loading'
 import { api, formatImageUrl, setToken } from '../../lib/api'
 import { withDefaults } from '../../lib/defaults'
+import { BACKGROUND_COLORS, BUTTON_COLORS, getBackgroundColor, getButtonColor } from '../../lib/themes'
 import { useSite } from '../../lib/SiteContext'
 import { PageHeader, Toast } from './AdminLayout'
 
@@ -104,6 +105,9 @@ export default function Settings() {
 
   const setCat = (i, key, val) => setCategories(categories.map((c, n) => (n === i ? { ...c, [key]: val } : c)))
 
+  const selectedBg = getBackgroundColor(settings?.theme_color)
+  const selectedBtn = getButtonColor(settings?.button_color)
+
   if (!settings) return <Loading />
   return (
     <>
@@ -112,6 +116,58 @@ export default function Settings() {
       </PageHeader>
 
       <div className="space-y-6">
+        <section className="card">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h2 className="font-bold">Theme &amp; colours</h2>
+              <p className="mt-1 text-sm text-slate-500">Choose the storefront background colour and button colour independently.</p>
+            </div>
+            <button type="button" onClick={save} className="btn-outline" disabled={busy}>
+              {busy ? 'Saving…' : 'Apply & save'}
+            </button>
+          </div>
+          <div className="mt-5 grid items-end gap-5 sm:grid-cols-3">
+            <div>
+              <label htmlFor="theme-color-select" className="label">Background colour</label>
+              <select
+                id="theme-color-select"
+                className="input"
+                value={selectedBg.id}
+                onChange={(e) => setSettings({ ...settings, theme_color: e.target.value })}
+              >
+                {BACKGROUND_COLORS.map((c) => (
+                  <option key={c.id} value={c.id}>{c.label}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="button-color-select" className="label">Button colour</label>
+              <select
+                id="button-color-select"
+                className="input"
+                value={selectedBtn.id}
+                onChange={(e) => setSettings({ ...settings, button_color: e.target.value })}
+              >
+                {BUTTON_COLORS.map((c) => (
+                  <option key={c.id} value={c.id}>{c.label}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <span className="label">Preview</span>
+              <div
+                className="flex items-center justify-between rounded-xl border border-slate-300 p-3"
+                style={{ backgroundColor: selectedBg.bg }}
+              >
+                <span className="text-xs font-semibold text-slate-800">{selectedBg.label}</span>
+                <span className="rounded-full px-3.5 py-1.5 text-xs font-bold text-white" style={{ backgroundColor: selectedBtn.bg }}>
+                  {selectedBtn.label.split(' ')[0]}
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {FIELDS.map(({ group, items }) => (
           <section key={group} className="card">
             <h2 className="font-bold">{group}</h2>

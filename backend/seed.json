@@ -1,6 +1,8 @@
 {
   "settings": {
     "site_name": "mobilehub",
+    "theme_color": "default",
+    "button_color": "default",
     "currency_symbol": "£",
     "announcement": "Free UK delivery on orders over £100 · Prices include VAT",
     "hero_eyebrow": "Mobile phones, made simple",

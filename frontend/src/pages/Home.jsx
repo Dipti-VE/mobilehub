@@ -29,9 +29,10 @@ export default function Home() {
     }
     return <Loading text="Loading store… (if the server was sleeping, this can take up to a minute)" />
   }
+  const customBg = s.theme_color && s.theme_color !== 'default'
   return (
     <>
-      <section className="bg-violet-50">
+      <section className={customBg ? '' : 'bg-violet-50'}>
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 md:grid-cols-2">
           <div>
             <p className="font-bold uppercase tracking-widest text-violet-700">{s.hero_eyebrow}</p>
@@ -60,7 +61,7 @@ export default function Home() {
           <h2 className="text-3xl font-black">Shop by category</h2>
           <div className="mt-7 grid gap-5 sm:grid-cols-3">
             {categories.map((c) => (
-              <Link key={c.slug} to={c.link || `/mobiles?category=${c.slug}`} className="rounded-2xl bg-slate-100 p-7 transition hover:bg-violet-100">
+              <Link key={c.slug} to={c.link || `/mobiles?category=${c.slug}`} className={`rounded-2xl p-7 transition hover:bg-violet-100 ${customBg ? 'bg-white' : 'bg-slate-100'}`}>
                 <div className="text-4xl">{c.emoji}</div>
                 <h3 className="mt-4 text-xl font-bold">{c.name}</h3>
                 <p className="mt-2 text-sm text-slate-600">{c.description}</p>
@@ -70,7 +71,7 @@ export default function Home() {
         </section>
       )}
 
-      <section className="bg-slate-50">
+      <section className={customBg ? '' : 'bg-slate-50'}>
         <div className="mx-auto max-w-7xl px-5 py-16">
           <h2 className="text-3xl font-black">Popular phones</h2>
           <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

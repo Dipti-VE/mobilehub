@@ -65,7 +65,7 @@ export default function Mobiles() {
       <p className="mt-3 text-slate-600">Browse SIM-free smartphones. Prices are shown in GBP and include VAT.</p>
 
       <div className="mt-9 grid gap-8 md:grid-cols-[220px_1fr]">
-        <aside className="h-fit rounded-2xl bg-slate-50 p-5">
+        <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5">
           <h2 className="font-bold">Filter products</h2>
           <input className="input mt-4" placeholder="Search…" value={search} onChange={(e) => setSearch(e.target.value)} />
 
@@ -115,7 +115,7 @@ export default function Mobiles() {
           {!products ? (
             <Loading />
           ) : shown.length === 0 ? (
-            <p className="rounded-2xl bg-slate-50 p-10 text-center text-slate-500">No products match your filters.</p>
+            <p className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-slate-500">No products match your filters.</p>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {shown.map((p) => <ProductCard key={p.id} product={p} />)}

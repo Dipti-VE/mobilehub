@@ -91,7 +91,7 @@ export default function ProductDetails() {
               <div className="mt-3 flex flex-wrap gap-3">
                 {product.colours.map((c) => (
                   <button key={c} onClick={() => setColour(c)}
-                    className={`rounded-full px-4 py-2 text-sm ${c === colour ? 'border-2 border-violet-700' : 'border'}`}>
+                    className={`rounded-full bg-white px-4 py-2 text-sm ${c === colour ? 'border-2 border-violet-700' : 'border'}`}>
                     {c}
                   </button>
                 ))}
@@ -105,7 +105,7 @@ export default function ProductDetails() {
               <div className="mt-3 flex flex-wrap gap-3">
                 {product.storage_options.map((o) => (
                   <button key={o.label} onClick={() => setStorage(o.label)}
-                    className={`rounded-lg px-4 py-2 text-sm ${o.label === storage ? 'border-2 border-violet-700' : 'border'}`}>
+                    className={`rounded-lg bg-white px-4 py-2 text-sm ${o.label === storage ? 'border-2 border-violet-700' : 'border'}`}>
                     {o.label}
                     {Number(o.price_diff) > 0 && <span className="text-slate-500"> +{money(o.price_diff, sym)}</span>}
                   </button>
@@ -141,7 +141,7 @@ export default function ProductDetails() {
           <h2 className="text-2xl font-black">Product specifications</h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {product.specs.map((s, i) => (
-              <p key={i} className="rounded-lg bg-slate-50 p-4"><span className="font-semibold">{s.label}:</span> {s.value}</p>
+              <p key={i} className="rounded-lg border border-slate-200 bg-white p-4"><span className="font-semibold">{s.label}:</span> {s.value}</p>
             ))}
           </div>
         </section>

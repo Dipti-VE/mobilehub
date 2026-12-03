@@ -59,7 +59,7 @@ export default function Checkout() {
       <h1 className="mt-2 text-4xl font-black">Checkout</h1>
       <form onSubmit={submit} className="mt-9 grid gap-8 lg:grid-cols-[1fr_350px]">
         <div className="space-y-6">
-          <section className="rounded-2xl border p-6">
+          <section className="rounded-2xl border bg-white p-6">
             <h2 className="text-xl font-black">Contact details</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <Field label="First name" name="first_name" placeholder="Alex" required {...f} />
@@ -69,7 +69,7 @@ export default function Checkout() {
             </div>
           </section>
 
-          <section className="rounded-2xl border p-6">
+          <section className="rounded-2xl border bg-white p-6">
             <h2 className="text-xl font-black">Delivery address</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <Field label="Address line 1" name="address1" placeholder="House number and street" required className="sm:col-span-2" {...f} />
@@ -85,7 +85,7 @@ export default function Checkout() {
             </div>
           </section>
 
-          <section className="rounded-2xl border p-6">
+          <section className="rounded-2xl border bg-white p-6">
             <h2 className="text-xl font-black">Payment method</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {PAYMENT_METHODS.map((m) => (

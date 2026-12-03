@@ -26,7 +26,7 @@ export default function ProductCard({ product, cta = 'View details' }) {
       <div className="mt-auto pt-4">
         <Link
           to={`/product/${product.slug}`}
-          className="block rounded-full bg-violet-700 px-4 py-3 text-center text-sm font-bold text-white hover:bg-violet-800"
+          className="btn block w-full px-4 py-3 text-center"
         >
           {cta}
         </Link>

@@ -18,7 +18,7 @@ export default function OrderConfirmation() {
         {order?.customer?.email && <> A confirmation will be sent to <b>{order.customer.email}</b>.</>}
       </p>
       {order && (
-        <div className="mt-10 rounded-2xl bg-slate-50 p-6 text-left">
+        <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 text-left">
           {order.items.map((i, n) => (
             <div key={n} className="flex justify-between py-2 text-sm">
               <span>{i.name} {[i.colour, i.storage].filter(Boolean).join(' / ')} × {i.quantity}</span>

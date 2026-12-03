@@ -11,7 +11,7 @@ export function OrderSummary({ subtotal, children, lines }) {
   const threshold = Number(settings?.free_delivery_threshold ?? 100)
   const delivery = subtotal >= threshold || subtotal === 0 ? 0 : Number(settings?.delivery_fee || 0)
   return (
-    <aside className="h-fit rounded-2xl bg-slate-50 p-6">
+    <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-6">
       <h2 className="text-xl font-black">Order summary</h2>
       {lines}
       <div className="mt-6 flex justify-between text-sm"><span>Subtotal</span><b>{money(subtotal, sym)}</b></div>
@@ -65,7 +65,7 @@ export default function Cart() {
       {notice && <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">{notice}</p>}
 
       {items.length === 0 ? (
-        <div className="mt-9 rounded-2xl bg-slate-50 p-12 text-center">
+        <div className="mt-9 rounded-2xl border border-slate-200 bg-white p-12 text-center">
           <p className="text-5xl">🛒</p>
           <p className="mt-4 text-slate-600">Your basket is empty.</p>
           <Link to="/mobiles" className="btn mt-6">Shop mobile phones</Link>
@@ -76,7 +76,7 @@ export default function Cart() {
             {items.map((i) => {
               const key = lineKey(i)
               return (
-                <article key={key} className="flex flex-col gap-5 rounded-2xl border p-5 sm:flex-row sm:items-center">
+                <article key={key} className="flex flex-col gap-5 rounded-2xl border bg-white p-5 sm:flex-row sm:items-center">
                   <Link to={`/product/${i.slug}`} className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100 text-5xl">
                     {i.image ? <img src={formatImageUrl(i.image)} alt="" className="h-full w-full object-contain p-2" /> : i.emoji}
                   </Link>
